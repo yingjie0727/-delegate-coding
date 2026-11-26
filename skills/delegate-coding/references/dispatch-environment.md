@@ -1,0 +1,27 @@
+# 派发环境与故障恢复
+
+## WorkBuddy 本地桥接
+
+桥接用 Windows Python 和 UI Automation 查找指定 WorkBuddy 程序的可见窗口。应从能运行本地脚本、能访问 WorkBuddy 所在交互式 Windows 桌面的环境启动。桌面版 Codex 可把运行位置选为「此电脑」，再用只读检查确认实际窗口权限。[Codex 运行环境](https://learn.chatgpt.com/docs/environments/modes)
+
+独立本地桥接需要在本机安装和配置。使用已配置的桥接入口及独立依赖目录检查窗口。
+
+```powershell
+python "<本机桥接脚本>" --deps "<本机依赖目录>" --inspect
+```
+
+- 匹配到零个或多个窗口时，核对 WorkBuddy 的可执行文件、Windows 桌面会话和目标窗口。
+- 依赖导入失败时，核对 `--deps` 和本机桥接要求。依赖缺失时，按本机桥接的依赖清单安装到独立目录，再检查。
+- 找到窗口但队列前置检查失败时，核对新版「新建任务」页面与输入框状态。`fresh_task_page=true`、`composer_count=1`、`composer_empty=true` 表示该页面检查通过。空输入框的 `send_enabled=false` 属于正常状态。
+- 发送后查看原会话、`DELIVERY.json` 和任务领取状态。状态不明时按[调动优先级](dispatch-priority.md)暂停并核对。修复后可在隔离目录验证发送、领取、结果回传与文件内容。
+
+WorkBuddy 5.11.3 曾因本机桥接等待旧版「办公」和「选择工作空间」控件而在输入前超时。2026-11-25 的本机修复增加了新版「新建任务」标签选中状态的识别，文件回传也在本机复测通过。共享仓库里的 `desktop_bridge.py` 负责记录投递状态与回执。5.11.3 的页面识别取决于另行配置的独立桥接版本。
+
+## CodeBuddy CLI 连接异常
+
+- 在运行任务的同一环境核对 `codebuddy --version` 和登录，再用无项目内容的短提示作连通性检查。
+- 若出现 TLS 超时或连接重置，对照默认 HTTPS 路径与已配置的代理路径。取得 HTTP 响应可用于判断连接情况。复测模型能否按预期回复，再判断 CLI 是否可用。
+- 需要使用已验证的代理时，在启动任务的进程环境设置 `HTTPS_PROXY`。也可用带 `env.HTTPS_PROXY` 的独立设置文件和 `codebuddy --settings "<本次会话配置文件>"` 复测该会话。代理地址和配置按本机实际情况填写。[CodeBuddy 环境变量](https://www.codebuddy.cn/docs/cli/env-vars) · [CodeBuddy CLI 命令参考](https://www.codebuddy.cn/docs/cli/reference)
+- 模型能回复但某个工具受限时，记录工具名、相关域名和原始错误。核对权限与网络策略，确认当前任务是否能按约定执行及回传。
+
+在用户明确选择内置桌面操作时，按[桌面操作与回执](desktop-control.md)核对应用是否可操作。独立桥接使用上面的本机检查。

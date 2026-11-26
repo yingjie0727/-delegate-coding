@@ -4,7 +4,13 @@
 
 显示名称：**大脑控制小脑**。内部调用名：`$delegate-coding`。
 
-更新于 2026-11-21。
+更新于 2026-11-26。
+
+## 默认调动顺序
+
+**WorkBuddy 本地桥接 → CodeBuddy → 给出交接文档，由操作者手动复制粘贴。** 前一方式确认不可用且可以安全切换时才尝试下一方式；三种都无法实现时停止并汇报。派发前说明执行端，收到对应回执后才报告成功。手动阶段标记“等待操作者发送”。当前任务另有明确指定时以最新指令为准。
+
+WorkBuddy 独立桥接使用本机已配置入口；本共享仓库尚不包含该桥接程序。没有可用入口时按顺序尝试 CodeBuddy。API 路线保留供用户明确选择，不作为默认失败后的第四种方式。详见[调动优先级与停止条件](skills/delegate-coding/references/dispatch-priority.md)。
 
 ## 三条路线
 
@@ -63,7 +69,8 @@ CLI 路线示例：
 - [桌面路线](skills/delegate-coding/references/desktop-route.md)
 - [WorkBuddy 桌面操作与回执](skills/delegate-coding/references/desktop-control.md)
 - [API 配置与执行环境检查](skills/delegate-coding/references/api-route.md)
-- [CodeBuddy CLI 第三条路线](skills/delegate-coding/references/cli-route.md)
+- [CodeBuddy CLI 路线](skills/delegate-coding/references/cli-route.md)
+- [派发环境与故障恢复](skills/delegate-coding/references/dispatch-environment.md)
 - [运行路径配置与复用](skills/delegate-coding/references/runtime-paths.md)
 
 离线测试：

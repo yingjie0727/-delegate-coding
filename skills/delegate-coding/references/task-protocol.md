@@ -55,7 +55,7 @@ Do not hand-edit routing metadata or state to bypass lifecycle checks. `create` 
 
 ## Claim, execute, and report
 
-For a desktop task, send `HANDOFF.txt` to the selected app. Follow [the WorkBuddy delivery procedure](desktop-control.md) when using desktop automation. The app reads `TASK.md` and claims its task before editing:
+Follow [dispatch priority](dispatch-priority.md): configured WorkBuddy local bridge, then CodeBuddy, then manual handoff. For a desktop task, send `HANDOFF.txt` using the configured local bridge; use [the desktop control procedure](desktop-control.md) only when explicitly selected. At the manual stage, wait for the operator to send the text. Resolve uncertain delivery before changing executors. The app reads `TASK.md` and claims its task before editing:
 
 ```text
 python <script> --board <board> claim --task-id <id> --executor <registered-name>
